@@ -1,0 +1,49 @@
+name: Build Plano B (VST3)
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows
+          - os: macos-latest
+            name: macOS
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -R "build/PlanoB_artefacts/Release/VST3/Plano B.vst3" dist/
+          cd dist && 7z a -tzip "../PlanoB-${{ matrix.name }}-VST3.zip" "Plano B.vst3" >/dev/null 2>&1 || zip -r "../PlanoB-${{ matrix.name }}-VST3.zip" "Plano B.vst3"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlanoB-${{ matrix.name }}-VST3
+          path: PlanoB-${{ matrix.name }}-VST3.zip
+
+      - name: Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: PlanoB-${{ matrix.name }}-VST3.zip
