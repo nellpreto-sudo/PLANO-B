@@ -18,6 +18,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout PlanoBProcessor::createLayou
     juce::AudioProcessorValueTreeState::ParameterLayout layout;
     layout.add (std::make_unique<juce::AudioParameterChoice> (
         juce::ParameterID { "reference", 1 }, "Reference", names, 1));
+    layout.add (std::make_unique<juce::AudioParameterFloat> (
+        juce::ParameterID { "sens", 1 }, "Sensitivity",
+        juce::NormalisableRange<float> (0.f, 1.f, 0.01f), 0.5f));
     return layout;
 }
 

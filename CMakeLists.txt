@@ -47,3 +47,12 @@ target_link_libraries(PlanoB
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_warning_flags)
+
+# Teste do analisador com áudio sintético:  cmake -DPLANOB_TESTS=ON ...
+option(PLANOB_TESTS "Build analyzer test" OFF)
+if(PLANOB_TESTS)
+    juce_add_console_app(AnalyzerTest PRODUCT_NAME "AnalyzerTest")
+    target_sources(AnalyzerTest PRIVATE Tests/AnalyzerTest.cpp)
+    target_compile_definitions(AnalyzerTest PRIVATE JUCE_USE_CURL=0 JUCE_WEB_BROWSER=0)
+    target_link_libraries(AnalyzerTest PRIVATE juce::juce_dsp juce::juce_recommended_config_flags)
+endif()

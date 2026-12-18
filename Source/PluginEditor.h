@@ -24,8 +24,11 @@ private:
     double lastSr = 0.0;
 
     juce::ComboBox refBox;
+    juce::Slider sensSlider { juce::Slider::LinearHorizontal, juce::Slider::TextBoxRight };
+    juce::Label sensLabel { {}, "SENS" };
     juce::TextButton holdButton { "HOLD" }, resetButton { "RESET" };
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> refAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> sensAttach;
 
     juce::Rectangle<float> graphArea;
     juce::Rectangle<int> tableArea;
